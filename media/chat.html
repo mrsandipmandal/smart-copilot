@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'nonce-1234';">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Copilot Chat</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background-color: #1e1e1e;
+      color: #eee;
+      padding: 10px;
+    }
+    textarea {
+      width: 100%;
+      height: 60px;
+      resize: none;
+      border-radius: 6px;
+      border: none;
+      padding: 6px;
+      background: #252526;
+      color: #ddd;
+      font-size: 14px;
+    }
+    select, button {
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: none;
+      background: #007acc;
+      color: white;
+      font-size: 13px;
+    }
+    #output {
+      margin-top: 10px;
+      overflow-y: auto;
+      max-height: 400px;
+    }
+    .response {
+      background: #252526;
+      padding: 8px;
+      border-radius: 5px;
+      margin-bottom: 8px;
+      white-space: pre-wrap;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <h3>🤖 Smart Copilot Chat</h3>
+  <select id="model">
+    <option value="openai">OpenAI</option>
+    <option value="gemini">Gemini</option>
+  </select>
+  <textarea id="input" placeholder="Ask something..."></textarea>
+  <button id="send">Send</button>
+  <div id="output"></div>
+
+  <script nonce="1234">
+    const vscode = acquireVsCodeApi();
+
+    document.getElementById("send").addEventListener("click", () => {
+      const text = document.getElementById("input").value;
+      const model = document.getElementById("model").value;
+      if (!text.trim()) return;
+      vscode.postMessage({ type: "chat", model, text });
+      document.getElementById("input").value = "";
+    });
+
+    window.addEventListener("message", event => {
+      const { type, text } = event.data;
+      if (type === "response") {
+        const out = document.getElementById("output");
+        const div = document.createElement("div");
+        div.className = "response";
+        div.textContent = text;
+        out.prepend(div);
+      }
+    });
+  </script>
+</body>
+</html>

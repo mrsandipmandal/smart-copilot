@@ -1,0 +1,45 @@
+{
+  "name": "smart-copilot",
+  "displayName": "Smart Copilot",
+  "description": "An AI-powered Copilot-like assistant with chat and autocomplete using Gemini and OpenAI.",
+  "version": "1.0.0",
+  "engines": { "vscode": "^1.80.0" },
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:smartCopilotChat"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "smartCopilot",
+          "title": "Smart Copilot",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "smartCopilot": [
+        {
+          "id": "smartCopilotChat",
+          "name": "Chat",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "smartCopilot.toggleAutocomplete",
+        "title": "Toggle Smart Copilot Autocomplete"
+      },
+      {
+        "command": "smartCopilot.openSettings",
+        "title": "Set API Keys"
+      }
+    ]
+  },
+  "dependencies": {
+    "axios": "^1.6.0"
+  }
+}
